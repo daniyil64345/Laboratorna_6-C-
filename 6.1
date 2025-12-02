@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int N;
+    int product = 1;
+    bool hasEven = false;
+    cout << "Enter number: ";
+    cin >> N;
+
+    if(N < 0)
+        cout << "Positive numbers only: " << product << endl;
+
+    while (N > 0) {
+        int digit = N % 10;   
+        if (digit % 2 == 0) { 
+            product *= digit;
+            hasEven = true;
+        }
+        N /= 10; 
+    }
+
+    if (hasEven)
+        cout << "Product of even digits: " << product << endl;
+    else
+        cout << "No even digits in the number." << endl;
+
+    return 0;
+}
